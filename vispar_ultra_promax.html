@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vispar Ultra ProMax — Next-Generation AI Operating System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        vispar: {
+                            50: '#f0f4ff', 100: '#e0e9ff', 200: '#c7d8fe', 300: '#a5bcfd',
+                            400: '#7e9bfa', 500: '#5b7af5', 600: '#3d5aef', 700: '#2f47db',
+                            800: '#2a3cb1', 900: '#28378d', 950: '#181f4a',
+                        },
+                        accent: { cyan: '#00d4ff', purple: '#a855f7', emerald: '#10b981', rose: '#f43f5e', }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'scale-in': 'scaleIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' }, },
+                        glow: { '0%': { boxShadow: '0 0 20px rgba(91, 122, 245, 0.3)' }, '100%': { boxShadow: '0 0 40px rgba(91, 122, 245, 0.6), 0 0 60px rgba(0, 212, 255, 0.2)' }, },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' }, },
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' }, },
+                        scaleIn: { '0%': { opacity: '0', transform: 'scale(0.9)' }, '100%': { opacity: '1', transform: 'scale(1)' }, },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #0a0e1a; color: #e2e8f0; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #3d5aef; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5b7af5; }
+        .glass { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-strong { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(135deg, #5b7af5 0%, #00d4ff 50%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-text-alt { background: linear-gradient(90deg, #00d4ff, #a855f7, #f43f5e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .bg-animated { background: radial-gradient(ellipse at 20% 20%, rgba(91, 122, 245, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 70%), #0a0e1a; }
+        .grid-pattern { background-image: linear-gradient(rgba(91, 122, 245, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(91, 122, 245, 0.03) 1px, transparent 1px); background-size: 60px 60px; }
+        #neuralCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.4; }
+        .voice-wave { display: flex; align-items: center; gap: 3px; height: 40px; }
+        .voice-wave span { display: block; width: 3px; background: linear-gradient(to top, #5b7af5, #00d4ff); border-radius: 3px; animation: wave 1.2s ease-in-out infinite; }
+        .voice-wave span:nth-child(1) { height: 20%; animation-delay: 0s; } .voice-wave span:nth-child(2) { height: 40%; animation-delay: 0.1s; }
+        .voice-wave span:nth-child(3) { height: 60%; animation-delay: 0.2s; } .voice-wave span:nth-child(4) { height: 80%; animation-delay: 0.3s; }
+        .voice-wave span:nth-child(5) { height: 100%; animation-delay: 0.4s; } .voice-wave span:nth-child(6) { height: 80%; animation-delay: 0.5s; }
+        .voice-wave span:nth-child(7) { height: 60%; animation-delay: 0.6s; } .voice-wave span:nth-child(8) { height: 40%; animation-delay: 0.7s; }
+        .voice-wave span:nth-child(9) { height: 20%; animation-delay: 0.8s; }
+        @keyframes wave { 0%, 100% { transform: scaleY(0.5); opacity: 0.5; } 50% { transform: scaleY(1); opacity: 1; } }
+        .feature-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(91, 122, 245, 0.2), 0 0 0 1px rgba(91, 122, 245, 0.3); }
+        .btn-glow { position: relative; overflow: hidden; }
+        .btn-glow::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+        .btn-glow:hover::before { left: 100%; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981, 0 0 20px #10b981; animation: pulse 2s infinite; }
+        .message-enter { animation: messageSlide 0.4s ease-out forwards; }
+        @keyframes messageSlide { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .typing-indicator span { display: inline-block; width: 6px; height: 6px; background: #5b7af5; border-radius: 50%; margin: 0 2px; animation: typingBounce 1.4s ease-in-out infinite; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; } .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-8px); } }
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease-in-out; }
+        .mobile-menu.open { transform: translateX(0); }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .tooltip { position: relative; }
+        .tooltip::after { content: attr(data-tooltip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); background: rgba(15, 23, 42, 0.95); color: #e2e8f0; padding: 6px 12px; border-radius: 6px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: all 0.3s ease; border: 1px solid rgba(91, 122, 245, 0.3); }
+        .tooltip:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+        @media (max-width: 640px) { .hero-title { font-size: 2.5rem !important; } .hero-subtitle { font-size: 1rem !important; } }
+    </style>
+</head>
+<body class="bg-animated grid-pattern min-h-screen">
+    <canvas id="neuralCanvas"></canvas>
+
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-10 h-10">
+                        <div class="absolute inset-0 bg-gradient-to-br from-vispar-500 to-accent-cyan rounded-xl animate-pulse-slow"></div>
+                        <div class="absolute inset-1 bg-slate-900 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-vispar-400 text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-xl font-bold gradient-text">Vispar</h1>
+                        <p class="text-xs text-slate-400 -mt-1">Ultra ProMax</p>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#hero" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Home</a>
+                    <a href="#features" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Features</a>
+                    <a href="#assistant" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Assistant</a>
+                    <a href="#languages" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Languages</a>
+                    <a href="#security" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Security</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex items-center gap-2 px-3 py-1.5 glass rounded-full">
+                        <div class="status-dot"></div>
+                        <span class="text-xs text-emerald-400 font-medium">Online</span>
+                    </div>
+                    <button id="themeToggle" class="w-10 h-10 glass rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-all tooltip" data-tooltip="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="voiceBtn" class="hidden sm:flex w-10 h-10 glass rounded-lg items-center justify-center text-slate-300 hover:text-accent-cyan hover:bg-white/10 transition-all tooltip" data-tooltip="Voice Mode">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 glass rounded-lg flex items-center justify-center text-slate-300 hover:text-white transition-all">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full z-50 glass-strong">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-lg font-bold gradient-text">Menu</h2>
+                <button id="closeMobileMenu" class="w-10 h-10 glass rounded-lg flex items-center justify-center text-slate-300 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a href="#hero" class="px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all flex items-center gap-3"><i class="fas fa-home w-5"></i> Home</a>
+                <a href="#features" class="px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all flex items-center gap-3"><i class="fas fa-star w-5"></i> Features</a>
+                <a href="#assistant" class="px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all flex items-center gap-3"><i class="fas fa-robot w-5"></i> AI Assistant</a>
+                <a href="#languages" class="px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all flex items-center gap-3"><i class="fas fa-globe w-5"></i> Languages</a>
+                <a href="#security" class="px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all flex items-center gap-3"><i class="fas fa-shield-alt w-5"></i> Security</a>
+                <a href="#performance" class="px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all flex items-center gap-3"><i class="fas fa-bolt w-5"></i> Performance</a>
+            </div>
+            <div class="mt-8 pt-6 border-t border-white/10">
+                <div class="flex items-center gap-3 px-4">
+                    <div class="status-dot"></div>
+                    <span class="text-sm text-emerald-400">System Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="particles" id="particles"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-8 animate-fade-in">
+                <div class="w-2 h-2 bg-accent-cyan rounded-full animate-pulse"></div>
+                <span class="text-sm text-slate-300">Next-Generation AI Operating System</span>
+                <span class="px-2 py-0.5 bg-vispar-500/20 text-vispar-300 text-xs rounded-full border border-vispar-500/30">v3.0</span>
+            </div>
+            <h1 class="hero-title text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black mb-6 leading-tight">
+                <span class="block text-white">Meet</span>
+                <span class="gradient-text">Vispar Ultra</span>
+                <span class="block text-white">ProMax</span>
+            </h1>
+            <p class="hero-subtitle text-lg sm:text-xl lg:text-2xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed">
+                The world's most advanced AI companion. <span class="text-slate-300">Intelligent reasoning</span>, <span class="text-slate-300">natural voice</span>, <span class="text-slate-300">autonomous execution</span> — all in one unified experience.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <button class="btn-glow group px-8 py-4 bg-gradient-to-r from-vispar-600 to-vispar-500 hover:from-vispar-500 hover:to-vispar-400 text-white font-semibold rounded-xl shadow-lg shadow-vispar-500/25 transition-all hover:shadow-vispar-500/40 hover:-translate-y-1 flex items-center gap-3">
+                    <i class="fas fa-rocket"></i> Launch Experience <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button class="px-8 py-4 glass text-slate-300 hover:text-white font-semibold rounded-xl border border-white/10 hover:border-white/20 transition-all hover:-translate-y-1 flex items-center gap-3">
+                    <i class="fas fa-play-circle"></i> Watch Demo
+                </button>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="glass rounded-xl p-4 hover:bg-white/5 transition-all">
+                    <div class="text-2xl lg:text-3xl font-bold gradient-text">99.9%</div>
+                    <div class="text-xs text-slate-400 mt-1">Accuracy Rate</div>
+                </div>
+                <div class="glass rounded-xl p-4 hover:bg-white/5 transition-all">
+                    <div class="text-2xl lg:text-3xl font-bold gradient-text-alt">50ms</div>
+                    <div class="text-xs text-slate-400 mt-1">Response Time</div>
+                </div>
+                <div class="glass rounded-xl p-4 hover:bg-white/5 transition-all">
+                    <div class="text-2xl lg:text-3xl font-bold text-accent-emerald">10+</div>
+                    <div class="text-xs text-slate-400 mt-1">Languages</div>
+                </div>
+                <div class="glass rounded-xl p-4 hover:bg-white/5 transition-all">
+                    <div class="text-2xl lg:text-3xl font-bold text-accent-purple">24/7</div>
+                    <div class="text-xs text-slate-400 mt-1">Availability</div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+                <div class="w-6 h-10 glass rounded-full flex items-start justify-center p-2">
+                    <div class="w-1.5 h-3 bg-vispar-400 rounded-full animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-1/4 left-10 w-20 h-20 glass rounded-2xl animate-float hidden lg:flex items-center justify-center">
+            <i class="fas fa-brain text-3xl text-vispar-400"></i>
+        </div>
+        <div class="absolute top-1/3 right-10 w-16 h-16 glass rounded-2xl animate-float hidden lg:flex items-center justify-center" style="animation-delay: 2s;">
+            <i class="fas fa-microphone text-2xl text-accent-cyan"></i>
+        </div>
+        <div class="absolute bottom-1/4 left-20 w-14 h-14 glass rounded-2xl animate-float hidden lg:flex items-center justify-center" style="animation-delay: 4s;">
+            <i class="fas fa-code text-xl text-accent-purple"></i>
+        </div>
+    </section>
+
+    <section id="assistant" class="relative py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-6">
+                    <i class="fas fa-robot text-vispar-400"></i>
+                    <span class="text-sm text-slate-300">Interactive AI Interface</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-white mb-4">Your Intelligent Companion</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Experience natural, human-like conversations with advanced reasoning, voice support, and real-time assistance.</p>
+            </div>
+            <div class="max-w-4xl mx-auto reveal">
+                <div class="glass-strong rounded-2xl overflow-hidden shadow-2xl shadow-vispar-500/10">
+                    <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <div class="relative">
+                                <div class="w-10 h-10 bg-gradient-to-br from-vispar-500 to-accent-cyan rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-brain text-white"></i>
+                                </div>
+                                <div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-slate-900"></div>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-semibold">Vispar Assistant</h3>
+                                <p class="text-xs text-slate-400">Always ready to help</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all" onclick="clearChat()">
+                                <i class="fas fa-trash-alt text-xs"></i>
+                            </button>
+                            <button class="w-8 h-8 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all">
+                                <i class="fas fa-cog text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="chatMessages" class="h-96 overflow-y-auto p-6 space-y-4">
+                        <div class="flex gap-3 message-enter">
+                            <div class="w-8 h-8 bg-gradient-to-br from-vispar-500 to-accent-cyan rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fas fa-brain text-white text-sm"></i>
+                            </div>
+                            <div class="glass rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%]">
+                                <p class="text-slate-200 text-sm">Hello! I am Vispar Ultra ProMax, your advanced AI companion. I can help you with reasoning, coding, creative tasks, real-time information, and much more. How can I assist you today?</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="text-xs text-slate-500">Just now</span>
+                                    <span class="px-2 py-0.5 bg-vispar-500/20 text-vispar-300 text-xs rounded-full">AI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="typingIndicator" class="hidden px-6 pb-2">
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 bg-gradient-to-br from-vispar-500 to-accent-cyan rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-brain text-white text-sm"></i>
+                            </div>
+                            <div class="glass rounded-2xl rounded-tl-sm px-4 py-3">
+                                <div class="typing-indicator"><span></span><span></span><span></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 border-t border-white/10">
+                        <div class="flex items-center gap-3">
+                            <button class="w-10 h-10 glass rounded-xl flex items-center justify-center text-slate-400 hover:text-accent-cyan transition-all tooltip" data-tooltip="Voice Input">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <div class="flex-1 relative">
+                                <input id="chatInput" type="text" placeholder="Ask me anything..." class="w-full px-4 py-3 glass rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-vispar-500/50 transition-all" onkeypress="handleChatKeypress(event)">
+                                <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                                    <button class="text-slate-500 hover:text-slate-300 transition-all"><i class="fas fa-paperclip"></i></button>
+                                </div>
+                            </div>
+                            <button class="w-10 h-10 bg-gradient-to-r from-vispar-600 to-vispar-500 rounded-xl flex items-center justify-center text-white hover:shadow-lg hover:shadow-vispar-500/30 transition-all" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between mt-2 px-1">
+                            <div class="flex items-center gap-2 text-xs text-slate-500">
+                                <span class="flex items-center gap-1"><i class="fas fa-bolt text-accent-cyan"></i> Ultra-fast</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-shield-alt text-accent-emerald"></i> Secure</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-slate-500">Model:</span>
+                                <select class="text-xs bg-transparent text-vispar-300 border-none focus:outline-none cursor-pointer">
+                                    <option>Vispar ProMax v3</option>
+                                    <option>Vispar Reasoning</option>
+                                    <option>Vispar Code</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="relative py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-6">
+                    <i class="fas fa-star text-accent-purple"></i>
+                    <span class="text-sm text-slate-300">Core Capabilities</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-white mb-4">Engineered for Excellence</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Every feature designed with precision, performance, and premium user experience in mind.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="feature-card glass rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 bg-gradient-to-br from-vispar-500 to-vispar-700 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Advanced Reasoning</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Step-by-step logical analysis with multi-layered reasoning. Handles complex problems with elite-level intelligence and accuracy.</p>
+                    <div class="mt-4 flex items-center gap-2">
+                        <div class="h-1 flex-1 bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full w-[98%] bg-gradient-to-r from-vispar-500 to-accent-cyan rounded-full"></div>
+                        </div>
+                        <span class="text-xs text-vispar-300">98%</span>
+                    </div>
+                </div>
+                <div class="feature-card glass rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 bg-gradient-to-br from-accent-cyan to-vispar-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-microphone text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Voice Assistant</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Human-like voice interaction with real-time speech understanding, low-latency responses, and natural conversational pacing.</p>
+                    <div class="mt-4">
+                        <div class="voice-wave">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card glass rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 bg-gradient-to-br from-accent-purple to-vispar-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-globe text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Multi-Language</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Fluent support for 10+ languages including English, Hindi, Hinglish, Urdu, Arabic, Spanish, French, and Japanese with auto-detection.</p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-vispar-500/20 text-vispar-300 text-xs rounded-md">EN</span>
+                        <span class="px-2 py-1 bg-accent-cyan/20 text-accent-cyan text-xs rounded-md">HI</span>
+                        <span class="px-2 py-1 bg-accent-purple/20 text-accent-purple text-xs rounded-md">AR</span>
+                        <span class="px-2 py-1 bg-accent-emerald/20 text-accent-emerald text-xs rounded-md">ES</span>
+                        <span class="px-2 py-1 bg-accent-rose/20 text-accent-rose text-xs rounded-md">FR</span>
+                    </div>
+                </div>
+                <div class="feature-card glass rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 bg-gradient-to-br from-accent-emerald to-vispar-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-code text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Elite Engineering</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Production-grade code generation across full-stack, AI systems, APIs, mobile, SaaS, DevOps, and cloud infrastructure.</p>
+                    <div class="mt-4 font-mono text-xs text-slate-500">
+                        <span class="text-vispar-400">const</span> <span class="text-accent-cyan">vispar</span> = <span class="text-accent-purple">new</span> <span class="text-accent-emerald">AIEngine</span>();
+                    </div>
+                </div>
+                <div class="feature-card glass rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 bg-gradient-to-br from-accent-rose to-vispar-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Enterprise Security</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">End-to-end encryption, secure authentication, input validation, rate limiting, and anti-spam systems for maximum protection.</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-vispar-500/30 border-2 border-slate-900 flex items-center justify-center">
+                                <i class="fas fa-lock text-vispar-300 text-xs"></i>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-accent-emerald/30 border-2 border-slate-900 flex items-center justify-center">
+                                <i class="fas fa-key text-accent-emerald text-xs"></i>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-accent-cyan/30 border-2 border-slate-900 flex items-center justify-center">
+                                <i class="fas fa-fingerprint text-accent-cyan text-xs"></i>
+                            </div>
+                        </div>
+                        <span class="text-xs text-slate-500">AES-256 Encrypted</span>
+                    </div>
+                </div>
+                <div class="feature-card glass rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 bg-gradient-to-br from-vispar-400 to-accent-purple rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-bolt text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Ultra Performance</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Optimized for ultra-fast responsiveness, low latency, efficient rendering, smooth streaming, and scalable infrastructure.</p>
+                    <div class="mt-4 grid grid-cols-3 gap-2">
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-accent-cyan">50ms</div>
+                            <div class="text-xs text-slate-500">Latency</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-accent-emerald">99.9%</div>
+                            <div class="text-xs text-slate-500">Uptime</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-accent-purple">10M+</div>
+                            <div class="text-xs text-slate-500">Req/min</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="voice" class="relative py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-6">
+                        <i class="fas fa-microphone text-accent-cyan"></i>
+                        <span class="text-sm text-slate-300">Voice Interface</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-5xl font-bold text-white mb-6">Speak Naturally.<br>Think Freely.</h2>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-8">
+                        Vispar's voice mode delivers human-like communication with real-time speech understanding, 
+                        emotional conversational pacing, and graceful interruption handling.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 glass rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-wave-square text-accent-cyan"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Real-time Processing</h4>
+                                <p class="text-sm text-slate-400">Instant speech-to-text with context-aware understanding</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 glass rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-heart text-accent-rose"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Emotional Intelligence</h4>
+                                <p class="text-sm text-slate-400">Natural pacing and tone adaptation for human-like feel</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 glass rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-mobile-alt text-accent-purple"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Cross-Platform</h4>
+                                <p class="text-sm text-slate-400">Mobile and desktop microphone support with wake-word compatibility</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal">
+                    <div class="glass-strong rounded-3xl p-8 relative z-10">
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-48 h-48 mb-8">
+                                <div class="absolute inset-0 rounded-full border-2 border-vispar-500/20 animate-pulse-slow"></div>
+                                <div class="absolute inset-4 rounded-full border-2 border-accent-cyan/20 animate-pulse-slow" style="animation-delay: 1s;"></div>
+                                <div class="absolute inset-8 rounded-full border-2 border-accent-purple/20 animate-pulse-slow" style="animation-delay: 2s;"></div>
+                                <div class="absolute inset-12 bg-gradient-to-br from-vispar-500 to-accent-cyan rounded-full flex items-center justify-center shadow-lg shadow-vispar-500/30">
+                                    <i class="fas fa-microphone text-3xl text-white"></i>
+                                </div>
+                                <div class="absolute inset-0 animate-spin" style="animation-duration: 15s;">
+                                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 w-3 h-3 bg-accent-cyan rounded-full shadow-lg shadow-accent-cyan/50"></div>
+                                </div>
+                                <div class="absolute inset-0 animate-spin" style="animation-duration: 20s; animation-direction: reverse;">
+                                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1 w-2 h-2 bg-accent-purple rounded-full shadow-lg shadow-accent-purple/50"></div>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Listening...</h3>
+                            <p class="text-sm text-slate-400 mb-6">Say "Hey Vispar" to activate</p>
+                            <div class="voice-wave mb-6">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="flex gap-3">
+                                <button class="px-4 py-2 glass rounded-lg text-slate-300 hover:text-white transition-all text-sm">
+                                    <i class="fas fa-stop mr-2"></i>Stop
+                                </button>
+                                <button class="px-4 py-2 bg-gradient-to-r from-vispar-600 to-vispar-500 rounded-lg text-white transition-all text-sm hover:shadow-lg hover:shadow-vispar-500/30">
+                                    <i class="fas fa-paper-plane mr-2"></i>Send
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-accent-cyan/20 to-transparent rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-accent-purple/20 to-transparent rounded-full blur-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="languages" class="relative py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-6">
+                    <i class="fas fa-globe text-accent-emerald"></i>
+                    <span class="text-sm text-slate-300">Global Communication</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-white mb-4">Speak Your Language</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Seamlessly switch between languages with automatic detection and natural fluency in mixed-language conversations.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 max-w-5xl mx-auto">
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-vispar-500 to-vispar-700 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">EN</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">English</h4>
+                    <p class="text-xs text-slate-500 mt-1">Native</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-accent-cyan to-vispar-600 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">HI</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">Hindi</h4>
+                    <p class="text-xs text-slate-500 mt-1">Native</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-accent-purple to-vispar-600 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">UR</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">Urdu</h4>
+                    <p class="text-xs text-slate-500 mt-1">Fluent</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-accent-emerald to-vispar-600 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">AR</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">Arabic</h4>
+                    <p class="text-xs text-slate-500 mt-1">Fluent</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-accent-rose to-vispar-600 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">ES</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">Spanish</h4>
+                    <p class="text-xs text-slate-500 mt-1">Fluent</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-vispar-400 to-accent-purple rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">FR</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">French</h4>
+                    <p class="text-xs text-slate-500 mt-1">Fluent</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-accent-cyan to-accent-purple rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">JP</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">Japanese</h4>
+                    <p class="text-xs text-slate-500 mt-1">Conversational</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-accent-emerald to-accent-cyan rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">DE</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">German</h4>
+                    <p class="text-xs text-slate-500 mt-1">Conversational</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-accent-rose to-accent-cyan rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">ZH</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">Chinese</h4>
+                    <p class="text-xs text-slate-500 mt-1">Conversational</p>
+                </div>
+                <div class="lang-badge glass rounded-xl p-4 text-center cursor-pointer">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-vispar-500 to-accent-emerald rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold">+</span>
+                    </div>
+                    <h4 class="text-white font-semibold text-sm">More</h4>
+                    <p class="text-xs text-slate-500 mt-1">Expanding</p>
+                </div>
+            </div>
+            <div class="mt-12 glass rounded-2xl p-6 max-w-3xl mx-auto reveal">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-accent-cyan to-accent-purple rounded-xl flex items-center justify-center">
+                        <i class="fas fa-language text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold">Hinglish Support</h3>
+                        <p class="text-sm text-slate-400">Mixed Hindi-English conversations</p>
+                    </div>
+                </div>
+                <div class="glass rounded-xl p-4 font-mono text-sm">
+                    <p class="text-slate-400 mb-2">// Example mixed-language conversation</p>
+                    <p class="text-accent-cyan">User:</p>
+                    <p class="text-slate-300 mb-3">"Hey Vispar, mujhe ek Python script chahiye jo CSV files ko process kare."</p>
+                    <p class="text-vispar-400">Vispar:</p>
+                    <p class="text-slate-300">"Bilkul! Main aapke liye ek optimized CSV processor likhta hoon. Yeh script pandas use karegi..."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="security" class="relative py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1 reveal">
+                    <div class="glass-strong rounded-2xl p-8 relative">
+                        <div class="flex items-center justify-center mb-8">
+                            <div class="relative w-40 h-40">
+                                <svg class="progress-ring w-full h-full" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(91, 122, 245, 0.1)" stroke-width="8"/>
+                                    <circle cx="60" cy="60" r="54" fill="none" stroke="url(#gradient)" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="10" class="progress-ring-circle"/>
+                                    <defs>
+                                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#5b7af5"/>
+                                            <stop offset="100%" stop-color="#00d4ff"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold gradient-text">98%</div>
+                                        <div class="text-xs text-slate-400">Secure</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 glass rounded-lg">
+                                <div class="flex items-center gap-3"><i class="fas fa-lock text-accent-emerald"></i><span class="text-sm text-slate-300">End-to-End Encryption</span></div>
+                                <i class="fas fa-check-circle text-accent-emerald"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 glass rounded-lg">
+                                <div class="flex items-center gap-3"><i class="fas fa-user-shield text-accent-cyan"></i><span class="text-sm text-slate-300">Secure Authentication</span></div>
+                                <i class="fas fa-check-circle text-accent-emerald"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 glass rounded-lg">
+                                <div class="flex items-center gap-3"><i class="fas fa-shield-virus text-accent-purple"></i><span class="text-sm text-slate-300">Input Validation</span></div>
+                                <i class="fas fa-check-circle text-accent-emerald"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 glass rounded-lg">
+                                <div class="flex items-center gap-3"><i class="fas fa-fingerprint text-accent-rose"></i><span class="text-sm text-slate-300">Session Security</span></div>
+                                <i class="fas fa-check-circle text-accent-emerald"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 glass rounded-lg">
+                                <div class="flex items-center gap-3"><i class="fas fa-ban text-vispar-400"></i><span class="text-sm text-slate-300">Anti-Spam System</span></div>
+                                <i class="fas fa-check-circle text-accent-emerald"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-6">
+                        <i class="fas fa-shield-alt text-accent-rose"></i>
+                        <span class="text-sm text-slate-300">Enterprise Security</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-5xl font-bold text-white mb-6">Security at the<br>Core of Everything</h2>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-8">
+                        Every interaction is protected with military-grade encryption, secure authentication protocols, 
+                        and comprehensive input validation. Your data never leaves your control.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 glass rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-key text-accent-cyan"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">AES-256 Encryption</h4>
+                                <p class="text-sm text-slate-400">Military-grade encryption for all data in transit and at rest</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 glass rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-lock text-accent-purple"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Zero-Trust Architecture</h4>
+                                <p class="text-sm text-slate-400">Continuous verification with role-based access control</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 glass rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-history text-accent-emerald"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Audit Logging</h4>
+                                <p class="text-sm text-slate-400">Complete transparency with comprehensive activity tracking</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="performance" class="relative py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-6">
+                    <i class="fas fa-bolt text-accent-cyan"></i>
+                    <span class="text-sm text-slate-300">System Performance</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-white mb-4">Built for Speed.<br>Designed to Scale.</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Ultra-fast responsiveness with optimized rendering, efficient caching, and edge-optimized infrastructure.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass rounded-2xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-accent-cyan to-vispar-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-tachometer-alt text-white"></i>
+                        </div>
+                        <span class="text-xs text-accent-cyan bg-accent-cyan/10 px-2 py-1 rounded-full">Real-time</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">50ms</h3>
+                    <p class="text-sm text-slate-400">Average Response Time</p>
+                    <div class="mt-4 h-1 bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full w-[95%] bg-gradient-to-r from-accent-cyan to-vispar-500 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-accent-emerald to-vispar-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-server text-white"></i>
+                        </div>
+                        <span class="text-xs text-accent-emerald bg-accent-emerald/10 px-2 py-1 rounded-full">Uptime</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">99.99%</h3>
+                    <p class="text-sm text-slate-400">System Availability</p>
+                    <div class="mt-4 h-1 bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full w-[99%] bg-gradient-to-r from-accent-emerald to-vispar-500 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-accent-purple to-vispar-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-network-wired text-white"></i>
+                        </div>
+                        <span class="text-xs text-accent-purple bg-accent-purple/10 px-2 py-1 rounded-full">Scale</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">10M+</h3>
+                    <p class="text-sm text-slate-400">Requests Per Minute</p>
+                    <div class="mt-4 h-1 bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full w-[85%] bg-gradient-to-r from-accent-purple to-vispar-500 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-accent-rose to-vispar-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-memory text-white"></i>
+                        </div>
+                        <span class="text-xs text-accent-rose bg-accent-rose/10 px-2 py-1 rounded-full">Cache</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">95%</h3>
+                    <p class="text-sm text-slate-400">Cache Hit Rate</p>
+                    <div class="mt-4 h-1 bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full w-[95%] bg-gradient-to-r from-accent-rose to-vispar-500 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-24 lg:py-32">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <div class="glass-strong rounded-3xl p-8 lg:p-12 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-vispar-500/10 to-accent-cyan/10"></div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl lg:text-5xl font-bold text-white mb-4">Ready to Experience<br>the Future?</h2>
+                    <p class="text-slate-400 text-lg mb-8 max-w-2xl mx-auto">
+                        Join thousands of users who have already transformed their workflow with Vispar Ultra ProMax. 
+                        The next generation of AI assistance is here.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button class="btn-glow px-8 py-4 bg-gradient-to-r from-vispar-600 to-vispar-500 hover:from-vispar-500 hover:to-vispar-400 text-white font-semibold rounded-xl shadow-lg shadow-vispar-500/25 transition-all hover:shadow-vispar-500/40 hover:-translate-y-1 flex items-center gap-3">
+                            <i class="fas fa-rocket"></i> Get Started Free
+                        </button>
+                        <button class="px-8 py-4 glass text-slate-300 hover:text-white font-semibold rounded-xl border border-white/10 hover:border-white/20 transition-all hover:-translate-y-1 flex items-center gap-3">
+                            <i class="fas fa-calendar-alt"></i> Schedule Demo
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center justify-center gap-6 text-sm text-slate-500">
+                        <span class="flex items-center gap-2"><i class="fas fa-check text-accent-emerald"></i> No credit card required</span>
+                        <span class="flex items-center gap-2"><i class="fas fa-check text-accent-emerald"></i> Free tier available</span>
+                        <span class="flex items-center gap-2"><i class="fas fa-check text-accent-emerald"></i> Cancel anytime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="relative w-10 h-10">
+                            <div class="absolute inset-0 bg-gradient-to-br from-vispar-500 to-accent-cyan rounded-xl"></div>
+                            <div class="absolute inset-1 bg-slate-900 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-brain text-vispar-400 text-lg"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold gradient-text">Vispar</h3>
+                            <p class="text-xs text-slate-400">Ultra ProMax</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4">The next-generation AI operating system designed for intelligent, natural, and premium human-AI interaction.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all"><i class="fab fa-github"></i></a>
+                        <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Features</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Pricing</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">API</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Integrations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Documentation</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Changelog</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Status</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">About</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Blog</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Careers</a></li>
+                        <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-all">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-slate-500">2026 Vispar Ultra ProMax. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-sm text-slate-500 hover:text-slate-300 transition-all">Privacy Policy</a>
+                    <a href="#" class="text-sm text-slate-500 hover:text-slate-300 transition-all">Terms of Service</a>
+                    <a href="#" class="text-sm text-slate-500 hover:text-slate-300 transition-all">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Neural Network Background
+        const canvas = document.getElementById('neuralCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const particleCount = 60;
+        const connectionDistance = 150;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(91, 122, 245, 0.5)';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawConnections() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < connectionDistance) {
+                        const opacity = (1 - distance / connectionDistance) * 0.2;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(91, 122, 245, ${opacity})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            drawConnections();
+            requestAnimationFrame(animate);
+        }
+
+        resize();
+        initParticles();
+        animate();
+        window.addEventListener('resize', () => { resize(); initParticles(); });
+
+        // Floating Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+            } else {
+                navbar.classList.remove('glass');
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMobileMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Chat Functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        const responses = [
+            "I understand your request. Let me analyze that for you with my advanced reasoning engine.",
+            "That's an interesting question! Based on my knowledge base, I can provide you with a comprehensive answer.",
+            "I've processed your input and here is what I found. Would you like me to elaborate further?",
+            "Great question! Let me break this down step by step for clarity.",
+            "I can help with that. My multi-modal capabilities allow me to process this efficiently.",
+            "Excellent! I am analyzing your request using my advanced neural networks. Here is my response:",
+        ];
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex gap-3 message-enter justify-end';
+            userMsg.innerHTML = `
+                <div class="glass rounded-2xl rounded-tr-sm px-4 py-3 max-w-[80%] bg-vispar-500/20">
+                    <p class="text-slate-200 text-sm">${message}</p>
+                    <div class="flex items-center gap-2 mt-2 justify-end">
+                        <span class="text-xs text-slate-500">Just now</span>
+                        <span class="px-2 py-0.5 bg-accent-cyan/20 text-accent-cyan text-xs rounded-full">You</span>
+                    </div>
+                </div>
+                <div class="w-8 h-8 bg-gradient-to-br from-slate-600 to-slate-700 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                    <i class="fas fa-user text-white text-sm"></i>
+                </div>
+            `;
+            chatMessages.appendChild(userMsg);
+            chatInput.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Show typing indicator
+            typingIndicator.classList.remove('hidden');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Simulate AI response
+            setTimeout(() => {
+                typingIndicator.classList.add('hidden');
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'flex gap-3 message-enter';
+                aiMsg.innerHTML = `
+                    <div class="w-8 h-8 bg-gradient-to-br from-vispar-500 to-accent-cyan rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <i class="fas fa-brain text-white text-sm"></i>
+                    </div>
+                    <div class="glass rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%]">
+                        <p class="text-slate-200 text-sm">${randomResponse}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="text-xs text-slate-500">Just now</span>
+                            <span class="px-2 py-0.5 bg-vispar-500/20 text-vispar-300 text-xs rounded-full">AI</span>
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(aiMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1500 + Math.random() * 1000);
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') sendMessage();
+        }
+
+        function clearChat() {
+            chatMessages.innerHTML = `
+                <div class="flex gap-3 message-enter">
+                    <div class="w-8 h-8 bg-gradient-to-br from-vispar-500 to-accent-cyan rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <i class="fas fa-brain text-white text-sm"></i>
+                    </div>
+                    <div class="glass rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%]">
+                        <p class="text-slate-200 text-sm">Chat cleared! How can I help you today?</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="text-xs text-slate-500">Just now</span>
+                            <span class="px-2 py-0.5 bg-vispar-500/20 text-vispar-300 text-xs rounded-full">AI</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        let isDark = true;
+        themeToggle.addEventListener('click', () => {
+            isDark = !isDark;
+            const icon = themeToggle.querySelector('i');
+            icon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+        });
+
+        // Smooth Scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Voice Button Animation
+        const voiceBtn = document.getElementById('voiceBtn');
+        voiceBtn.addEventListener('click', () => {
+            voiceBtn.classList.toggle('animate-pulse');
+            voiceBtn.classList.toggle('text-accent-cyan');
+        });
+    </script>
+</body>
+</html>
